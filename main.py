@@ -4,7 +4,7 @@ from datetime import date
 def main():
     nombre = "José"
     hoy = date.today().strftime("%d/%m/%Y")
-    print(f"Hola, {nombre}. Hoy es {hoy}.")
+    print(f"Buenas, {nombre}. Hoy es {hoy}.")
 
 
 if __name__ == "__main__":
