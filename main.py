@@ -1,5 +1,10 @@
+from datetime import date
+
+
 def main():
-    print("Hello from siq-proyecto!")
+    nombre = "José"
+    hoy = date.today().strftime("%d/%m/%Y")
+    print(f"Hola, {nombre}. Hoy es {hoy}.")
 
 
 if __name__ == "__main__":
