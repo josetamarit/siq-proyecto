@@ -26,6 +26,11 @@ def error(msg: str, **extra) -> dict:
     return {"error": msg, "resumen": f"Error: {msg}", **extra}
 
 
+def salida(dibujo: str) -> Path:
+    """Fichero para un dibujo del proyecto activo: salidas/<proyecto>-<dibujo>.png."""
+    return BASE / "salidas" / f"{RUTA.stem if RUTA else 'proyecto'}-{dibujo}.png"
+
+
 def calcular(fn, *args, **kw) -> dict:
     """Valida el proyecto activo y ejecuta un cálculo sin modificarlo."""
     if ACTIVO is None:
