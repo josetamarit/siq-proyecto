@@ -91,7 +91,7 @@ def acelerar(p: Proyecto, plazo: int, fijas: list[str] | None = None) -> dict:
     recortes = ", ".join(f"{j} {n} (a {k[j]:g} {p.moneda}/día)" for j, n in dias.items())
     resumen = (f"Acabar en {despues['duracion']} {u} cuesta {coste:g} {p.moneda} más. "
                f"Días recortados: {recortes or 'ninguno'}. "
-               f"Camino crítico después: {' -> '.join(despues['criticas'])}.")
+               f"Actividades críticas después: {', '.join(despues['criticas'])}.")
     modelo = (
         "Variables: s_j >= 0, inicio de la actividad j; r_j >= 0, días que se recorta.\n"
         "Formulación (PL): min sum_j k_j r_j s.a. s_j >= s_i + d_i - r_i (i precede a j), "
