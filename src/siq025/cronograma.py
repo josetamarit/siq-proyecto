@@ -111,8 +111,9 @@ def curva_carga(p: Proyecto, ruta: Path) -> dict:
 
     fig, ax = _ejes(11, 4)
     ax.stairs(antes, range(dur + 1), color=NORMAL, linewidth=2, label="Lo antes posible")
-    ax.stairs(despues, range(dur + 1), color=CRITICA, linewidth=2, linestyle="--",
-              label="Usando la holgura")
+    if retrasos:  # si no se mueve nada, las dos curvas serían la misma
+        ax.stairs(despues, range(dur + 1), color=CRITICA, linewidth=2, linestyle="--",
+                  label="Usando la holgura")
     ax.set_xlim(0, dur)
     ax.set_ylim(0, max(antes) * 1.15)
     ax.set_xlabel(f"Tiempo ({u})")
