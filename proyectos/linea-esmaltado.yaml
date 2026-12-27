@@ -1,8 +1,8 @@
-# BORRADOR de mi proyecto propio. Una fábrica de azulejos de Castellón pone en marcha
-# una línea de esmaltado nueva. La empresa y todos los números son inventados.
-#  - Actividades: duraciones en días y costes en €.
-#  - Abastecimiento: toneladas de esmalte por semana y costes en € por semana.
-#    Los costes de transporte son € por tonelada.
+# Mi proyecto propio: una fábrica de azulejos de Castellón pone en marcha una línea de esmaltado.
+# La empresa no existe. De dónde sale cada número está en linea-esmaltado.md.
+#  - Actividades: días laborables y euros. El recurso son personas al día.
+#  - Abastecimiento: toneladas de esmalte por semana y euros por semana. Transporte en €/t.
+#  - Candidatos: el almacén de esmaltes que se quiere abrir, pequeño (S) o grande (L).
 
 nombre: Puesta en marcha de una línea de esmaltado
 unidad_tiempo: días
@@ -13,8 +13,8 @@ actividades:
   precedentes: []
   duracion: 5
   reduccion_max: 1
-  coste: 3000
-  coste_reduccion: 800
+  coste: 3200
+  coste_reduccion: 480
   recurso: 2
   duracion_opt: 4
   duracion_pes: 8
@@ -23,8 +23,8 @@ actividades:
   precedentes: [A]
   duracion: 8
   reduccion_max: 2
-  coste: 6000
-  coste_reduccion: 1200
+  coste: 7680
+  coste_reduccion: 1440
   recurso: 3
   duracion_opt: 6
   duracion_pes: 12
@@ -32,32 +32,32 @@ actividades:
   nombre: Pedir ofertas y elegir proveedor
   precedentes: [A]
   duracion: 10
-  reduccion_max: 3
-  coste: 2500
-  coste_reduccion: 900
-  recurso: 2
-  duracion_opt: 7
+  reduccion_max: 2
+  coste: 3200
+  coste_reduccion: 480
+  recurso: 1
+  duracion_opt: 8
   duracion_pes: 16
 - id: D
   nombre: Tramitar licencias y seguridad
   precedentes: [B]
-  duracion: 15
+  duracion: 22
   reduccion_max: 0
-  coste: 8000
+  coste: 10000
   coste_reduccion: 0
   recurso: 1
-  duracion_opt: 12
-  duracion_pes: 30
+  duracion_opt: 21
+  duracion_pes: 44
 - id: E
   nombre: Comprar y recibir la línea de esmaltado
   precedentes: [C]
-  duracion: 30
-  reduccion_max: 6
+  duracion: 40
+  reduccion_max: 5
   coste: 420000
-  coste_reduccion: 18000
+  coste_reduccion: 15000
   recurso: 1
-  duracion_opt: 25
-  duracion_pes: 45
+  duracion_opt: 35
+  duracion_pes: 60
 - id: F
   nombre: Comprar y recibir la impresora digital
   precedentes: [C]
@@ -70,21 +70,21 @@ actividades:
   duracion_pes: 40
 - id: G
   nombre: Obra civil y cimentación
-  precedentes: [B, D]
+  precedentes: [D]
   duracion: 12
-  reduccion_max: 4
+  reduccion_max: 3
   coste: 65000
-  coste_reduccion: 8000
+  coste_reduccion: 4032
   recurso: 8
   duracion_opt: 10
-  duracion_pes: 18
+  duracion_pes: 20
 - id: H
   nombre: Instalar electricidad y aire comprimido
   precedentes: [G]
   duracion: 10
-  reduccion_max: 3
+  reduccion_max: 2
   coste: 38000
-  coste_reduccion: 4500
+  coste_reduccion: 2376
   recurso: 6
   duracion_opt: 8
   duracion_pes: 15
@@ -92,9 +92,9 @@ actividades:
   nombre: Montar la línea
   precedentes: [E, H]
   duracion: 12
-  reduccion_max: 4
-  coste: 30000
-  coste_reduccion: 7000
+  reduccion_max: 3
+  coste: 32000
+  coste_reduccion: 4752
   recurso: 8
   duracion_opt: 10
   duracion_pes: 18
@@ -102,9 +102,9 @@ actividades:
   nombre: Montar la impresora digital
   precedentes: [F, I]
   duracion: 6
-  reduccion_max: 2
+  reduccion_max: 1
   coste: 9000
-  coste_reduccion: 2200
+  coste_reduccion: 792
   recurso: 4
   duracion_opt: 5
   duracion_pes: 9
@@ -112,20 +112,20 @@ actividades:
   nombre: Programar autómatas y sensores
   precedentes: [I]
   duracion: 9
-  reduccion_max: 3
+  reduccion_max: 2
   coste: 16000
-  coste_reduccion: 3600
+  coste_reduccion: 1620
   recurso: 3
   duracion_opt: 7
-  duracion_pes: 15
+  duracion_pes: 16
 - id: L
   nombre: Formar a los operarios
   precedentes: [K]
   duracion: 5
   reduccion_max: 1
-  coste: 5000
-  coste_reduccion: 700
-  recurso: 2
+  coste: 6000
+  coste_reduccion: 900
+  recurso: 6
   duracion_opt: 4
   duracion_pes: 7
 - id: M
@@ -133,18 +133,18 @@ actividades:
   precedentes: [J, K]
   duracion: 4
   reduccion_max: 1
-  coste: 3500
-  coste_reduccion: 900
+  coste: 5280
+  coste_reduccion: 990
   recurso: 5
   duracion_opt: 3
-  duracion_pes: 7
+  duracion_pes: 8
 - id: N
   nombre: Pruebas con esmalte y ajuste de color
   precedentes: [L, M]
   duracion: 7
-  reduccion_max: 2
+  reduccion_max: 1
   coste: 12000
-  coste_reduccion: 3200
+  coste_reduccion: 1080
   recurso: 6
   duracion_opt: 5
   duracion_pes: 14
@@ -153,20 +153,20 @@ actividades:
   precedentes: [N]
   duracion: 3
   reduccion_max: 0
-  coste: 2500
+  coste: 2600
   coste_reduccion: 0
   recurso: 2
   duracion_opt: 2
   duracion_pes: 6
 abastecimiento:
   origenes:
-  - id: ESM-1
+  - id: Esmaltes-Onda
     capacidad: 60
     coste_fijo: 350
-  - id: ESM-2
+  - id: Esmaltes-Alcora
     capacidad: 55
     coste_fijo: 300
-  - id: ESM-3
+  - id: Esmaltes-Almassora
     capacidad: 70
     coste_fijo: 420
   destinos:
@@ -181,77 +181,77 @@ abastecimiento:
   candidatos:
   - id: Onda-S
     localizacion: Onda
-    coste: 930
+    coste: 900
     capacidad: 60
     mantenimiento: 150
   - id: Onda-L
     localizacion: Onda
-    coste: 1250
+    coste: 1240
     capacidad: 95
     mantenimiento: 220
   - id: Alcora-S
     localizacion: L'Alcora
-    coste: 820
+    coste: 810
     capacidad: 60
-    mantenimiento: 140
+    mantenimiento: 150
   - id: Alcora-L
     localizacion: L'Alcora
-    coste: 1150
+    coste: 1116
     capacidad: 95
-    mantenimiento: 210
+    mantenimiento: 220
   - id: Vila-real-S
     localizacion: Vila-real
-    coste: 980
+    coste: 945
     capacidad: 60
-    mantenimiento: 160
+    mantenimiento: 150
   - id: Vila-real-L
     localizacion: Vila-real
-    coste: 1350
+    coste: 1302
     capacidad: 95
-    mantenimiento: 240
+    mantenimiento: 220
   coste_transporte:
-    ESM-1:
-      Planta-Onda: 6
-      Planta-Alcora: 9
-      Planta-Vila-real: 11
-      Planta-Nules: 14
-    ESM-2:
-      Planta-Onda: 12
-      Planta-Alcora: 7
-      Planta-Vila-real: 15
-      Planta-Nules: 19
-    ESM-3:
-      Planta-Onda: 10
-      Planta-Alcora: 14
-      Planta-Vila-real: 6
-      Planta-Nules: 8
-    Onda-S:
-      Planta-Onda: 4
-      Planta-Alcora: 8
-      Planta-Vila-real: 9
-      Planta-Nules: 12
-    Onda-L:
-      Planta-Onda: 3
-      Planta-Alcora: 7
-      Planta-Vila-real: 8
-      Planta-Nules: 11
-    Alcora-S:
-      Planta-Onda: 8
-      Planta-Alcora: 4
-      Planta-Vila-real: 12
-      Planta-Nules: 16
-    Alcora-L:
-      Planta-Onda: 7
-      Planta-Alcora: 3
-      Planta-Vila-real: 11
-      Planta-Nules: 15
-    Vila-real-S:
-      Planta-Onda: 9
-      Planta-Alcora: 12
-      Planta-Vila-real: 4
+    Esmaltes-Onda:
+      Planta-Onda: 4.4
+      Planta-Alcora: 6.3
+      Planta-Vila-real: 6.2
       Planta-Nules: 7
-    Vila-real-L:
-      Planta-Onda: 8
-      Planta-Alcora: 11
-      Planta-Vila-real: 3
+    Esmaltes-Alcora:
+      Planta-Onda: 6.3
+      Planta-Alcora: 4.4
+      Planta-Vila-real: 7.2
+      Planta-Nules: 8.9
+    Esmaltes-Almassora:
+      Planta-Onda: 6.7
+      Planta-Alcora: 7.4
+      Planta-Vila-real: 4.7
+      Planta-Nules: 6.2
+    Onda-S:
+      Planta-Onda: 4.4
+      Planta-Alcora: 6.3
+      Planta-Vila-real: 6.2
+      Planta-Nules: 7
+    Onda-L:
+      Planta-Onda: 3.4
+      Planta-Alcora: 5.3
+      Planta-Vila-real: 5.2
       Planta-Nules: 6
+    Alcora-S:
+      Planta-Onda: 6.3
+      Planta-Alcora: 4.4
+      Planta-Vila-real: 7.2
+      Planta-Nules: 8.9
+    Alcora-L:
+      Planta-Onda: 5.3
+      Planta-Alcora: 3.4
+      Planta-Vila-real: 6.2
+      Planta-Nules: 7.9
+    Vila-real-S:
+      Planta-Onda: 6.2
+      Planta-Alcora: 7.4
+      Planta-Vila-real: 4.4
+      Planta-Nules: 5.6
+    Vila-real-L:
+      Planta-Onda: 5.2
+      Planta-Alcora: 6.4
+      Planta-Vila-real: 3.4
+      Planta-Nules: 4.6
