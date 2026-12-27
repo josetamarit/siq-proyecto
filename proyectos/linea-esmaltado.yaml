@@ -1,0 +1,257 @@
+# BORRADOR de mi proyecto propio. Una fábrica de azulejos de Castellón pone en marcha
+# una línea de esmaltado nueva. La empresa y todos los números son inventados.
+#  - Actividades: duraciones en días y costes en €.
+#  - Abastecimiento: toneladas de esmalte por semana y costes en € por semana.
+#    Los costes de transporte son € por tonelada.
+
+nombre: Puesta en marcha de una línea de esmaltado
+unidad_tiempo: días
+moneda: €
+actividades:
+- id: A
+  nombre: Definir requisitos y capacidad
+  precedentes: []
+  duracion: 5
+  reduccion_max: 1
+  coste: 3000
+  coste_reduccion: 800
+  recurso: 2
+  duracion_opt: 4
+  duracion_pes: 8
+- id: B
+  nombre: Diseñar la distribución en planta
+  precedentes: [A]
+  duracion: 8
+  reduccion_max: 2
+  coste: 6000
+  coste_reduccion: 1200
+  recurso: 3
+  duracion_opt: 6
+  duracion_pes: 12
+- id: C
+  nombre: Pedir ofertas y elegir proveedor
+  precedentes: [A]
+  duracion: 10
+  reduccion_max: 3
+  coste: 2500
+  coste_reduccion: 900
+  recurso: 2
+  duracion_opt: 7
+  duracion_pes: 16
+- id: D
+  nombre: Tramitar licencias y seguridad
+  precedentes: [B]
+  duracion: 15
+  reduccion_max: 0
+  coste: 8000
+  coste_reduccion: 0
+  recurso: 1
+  duracion_opt: 12
+  duracion_pes: 30
+- id: E
+  nombre: Comprar y recibir la línea de esmaltado
+  precedentes: [C]
+  duracion: 30
+  reduccion_max: 6
+  coste: 420000
+  coste_reduccion: 18000
+  recurso: 1
+  duracion_opt: 25
+  duracion_pes: 45
+- id: F
+  nombre: Comprar y recibir la impresora digital
+  precedentes: [C]
+  duracion: 25
+  reduccion_max: 5
+  coste: 380000
+  coste_reduccion: 12500
+  recurso: 1
+  duracion_opt: 20
+  duracion_pes: 40
+- id: G
+  nombre: Obra civil y cimentación
+  precedentes: [B, D]
+  duracion: 12
+  reduccion_max: 4
+  coste: 65000
+  coste_reduccion: 8000
+  recurso: 8
+  duracion_opt: 10
+  duracion_pes: 18
+- id: H
+  nombre: Instalar electricidad y aire comprimido
+  precedentes: [G]
+  duracion: 10
+  reduccion_max: 3
+  coste: 38000
+  coste_reduccion: 4500
+  recurso: 6
+  duracion_opt: 8
+  duracion_pes: 15
+- id: I
+  nombre: Montar la línea
+  precedentes: [E, H]
+  duracion: 12
+  reduccion_max: 4
+  coste: 30000
+  coste_reduccion: 7000
+  recurso: 8
+  duracion_opt: 10
+  duracion_pes: 18
+- id: J
+  nombre: Montar la impresora digital
+  precedentes: [F, I]
+  duracion: 6
+  reduccion_max: 2
+  coste: 9000
+  coste_reduccion: 2200
+  recurso: 4
+  duracion_opt: 5
+  duracion_pes: 9
+- id: K
+  nombre: Programar autómatas y sensores
+  precedentes: [I]
+  duracion: 9
+  reduccion_max: 3
+  coste: 16000
+  coste_reduccion: 3600
+  recurso: 3
+  duracion_opt: 7
+  duracion_pes: 15
+- id: L
+  nombre: Formar a los operarios
+  precedentes: [K]
+  duracion: 5
+  reduccion_max: 1
+  coste: 5000
+  coste_reduccion: 700
+  recurso: 2
+  duracion_opt: 4
+  duracion_pes: 7
+- id: M
+  nombre: Pruebas en vacío
+  precedentes: [J, K]
+  duracion: 4
+  reduccion_max: 1
+  coste: 3500
+  coste_reduccion: 900
+  recurso: 5
+  duracion_opt: 3
+  duracion_pes: 7
+- id: N
+  nombre: Pruebas con esmalte y ajuste de color
+  precedentes: [L, M]
+  duracion: 7
+  reduccion_max: 2
+  coste: 12000
+  coste_reduccion: 3200
+  recurso: 6
+  duracion_opt: 5
+  duracion_pes: 14
+- id: O
+  nombre: Certificar y entregar a producción
+  precedentes: [N]
+  duracion: 3
+  reduccion_max: 0
+  coste: 2500
+  coste_reduccion: 0
+  recurso: 2
+  duracion_opt: 2
+  duracion_pes: 6
+abastecimiento:
+  origenes:
+  - id: ESM-1
+    capacidad: 60
+    coste_fijo: 350
+  - id: ESM-2
+    capacidad: 55
+    coste_fijo: 300
+  - id: ESM-3
+    capacidad: 70
+    coste_fijo: 420
+  destinos:
+  - id: Planta-Onda
+    demanda: 40
+  - id: Planta-Alcora
+    demanda: 30
+  - id: Planta-Vila-real
+    demanda: 25
+  - id: Planta-Nules
+    demanda: 15
+  candidatos:
+  - id: Onda-S
+    localizacion: Onda
+    coste: 930
+    capacidad: 60
+    mantenimiento: 150
+  - id: Onda-L
+    localizacion: Onda
+    coste: 1250
+    capacidad: 95
+    mantenimiento: 220
+  - id: Alcora-S
+    localizacion: L'Alcora
+    coste: 820
+    capacidad: 60
+    mantenimiento: 140
+  - id: Alcora-L
+    localizacion: L'Alcora
+    coste: 1150
+    capacidad: 95
+    mantenimiento: 210
+  - id: Vila-real-S
+    localizacion: Vila-real
+    coste: 980
+    capacidad: 60
+    mantenimiento: 160
+  - id: Vila-real-L
+    localizacion: Vila-real
+    coste: 1350
+    capacidad: 95
+    mantenimiento: 240
+  coste_transporte:
+    ESM-1:
+      Planta-Onda: 6
+      Planta-Alcora: 9
+      Planta-Vila-real: 11
+      Planta-Nules: 14
+    ESM-2:
+      Planta-Onda: 12
+      Planta-Alcora: 7
+      Planta-Vila-real: 15
+      Planta-Nules: 19
+    ESM-3:
+      Planta-Onda: 10
+      Planta-Alcora: 14
+      Planta-Vila-real: 6
+      Planta-Nules: 8
+    Onda-S:
+      Planta-Onda: 4
+      Planta-Alcora: 8
+      Planta-Vila-real: 9
+      Planta-Nules: 12
+    Onda-L:
+      Planta-Onda: 3
+      Planta-Alcora: 7
+      Planta-Vila-real: 8
+      Planta-Nules: 11
+    Alcora-S:
+      Planta-Onda: 8
+      Planta-Alcora: 4
+      Planta-Vila-real: 12
+      Planta-Nules: 16
+    Alcora-L:
+      Planta-Onda: 7
+      Planta-Alcora: 3
+      Planta-Vila-real: 11
+      Planta-Nules: 15
+    Vila-real-S:
+      Planta-Onda: 9
+      Planta-Alcora: 12
+      Planta-Vila-real: 4
+      Planta-Nules: 7
+    Vila-real-L:
+      Planta-Onda: 8
+      Planta-Alcora: 11
+      Planta-Vila-real: 3
+      Planta-Nules: 6
