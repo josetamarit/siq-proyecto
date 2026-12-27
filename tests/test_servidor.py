@@ -33,7 +33,8 @@ def test_herramientas_registradas():
     assert set(tools) == {"cargar_proyecto", "ver_proyecto",
                           "validar_proyecto", "modificar_actividad",
                           "transporte", "camino_critico",
-                          "cerrar_plantas", "localizar_planta"}
+                          "cerrar_plantas", "localizar_planta",
+                          "acelerar", "cronograma"}
     assert tools["cargar_proyecto"].input_schema["required"] == ["nombre"]
 
 
@@ -78,7 +79,8 @@ def test_sin_proyecto_cargado():
     for nombre, args in [("ver_proyecto", {}), ("validar_proyecto", {}),
                          ("modificar_actividad", {"id": "A", "duracion": 1}),
                          ("transporte", {}), ("camino_critico", {}),
-                         ("cerrar_plantas", {"n_plantas": 2}), ("localizar_planta", {})]:
+                         ("cerrar_plantas", {"n_plantas": 2}), ("localizar_planta", {}),
+                         ("acelerar", {"plazo": 30}), ("cronograma", {})]:
         assert "No hay proyecto cargado" in llamar(nombre, args)["error"]
 
 
@@ -126,3 +128,19 @@ def test_localizar_planta():
     assert llamar("localizar_planta")["candidatas"] == ["2-L", "3-S"]
     llamar("cargar_proyecto", {"nombre": "nuevo"})  # vacío: sin candidatas
     assert "candidatas" in llamar("localizar_planta")["error"]
+
+
+def test_acelerar():
+    llamar("cargar_proyecto", {"nombre": "ejemplo"})
+    antes = contexto.ACTIVO.model_dump()
+    assert llamar("acelerar", {"plazo": 25})["coste"] == 390
+    assert contexto.ACTIVO.model_dump() == antes  # propone, pero no toca el proyecto
+    assert "recortando todo lo posible" in llamar("acelerar", {"plazo": 5})["error"]
+
+
+def test_cronograma(base):
+    llamar("cargar_proyecto", {"nombre": "ejemplo"})
+    r = llamar("cronograma")
+    fichero = base / "salidas" / "ejemplo-gantt.png"
+    assert r["fichero"] == str(fichero)
+    assert fichero.read_bytes().startswith(b"\x89PNG")
