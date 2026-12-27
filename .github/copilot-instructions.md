@@ -18,4 +18,6 @@ Servidor MCP de planificación industrial, en Python con uv.
 ## Cálculos
 
 - Costes, envíos y plazos: pídelos a las herramientas de `siq025`, no los calcules.
+- `acelerar` solo propone. No cambies duraciones ni costes del proyecto hasta que el usuario lo pida.
+- Los dibujos se guardan en `salidas/`: di siempre el nombre del fichero.
 - Usamos PuLP 4: `solve` devuelve el resultado; no existen `LpStatus` ni `m.status`.
