@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from siq025.cronograma import cronograma
+from siq025.cronograma import cronograma, curva_carga
 from siq025.modelo import Proyecto, cargar
 
 PROYECTOS = Path(__file__).parent.parent / "proyectos"
@@ -25,3 +25,27 @@ def test_cronograma_sin_actividades(tmp_path):
     with pytest.raises(ValueError, match="actividades"):
         cronograma(Proyecto(nombre="Vacío"), tmp_path / "gantt.png")
     assert not (tmp_path / "gantt.png").exists()
+
+
+def dia_a_dia(tramos):
+    return [t["recurso"] for t in tramos for _ in range(t["desde"], t["hasta"])]
+
+
+def test_curva_carga_del_ejemplo(tmp_path):
+    r = curva_carga(cargar(PROYECTOS / "ejemplo.yaml"), tmp_path / "carga.png")
+    assert r["pico"] == 11
+    assert r["pico_nivelado"] == 9  # C espera a que acabe D
+    assert r["retrasos"] == {"C": 7}
+    assert Path(r["fichero"]).exists()
+
+
+@pytest.mark.parametrize("ruta", sorted(PROYECTOS.glob("*.yaml")), ids=lambda r: r.stem)
+def test_nivelar_no_cambia_el_trabajo_ni_el_plazo(ruta, tmp_path):
+    p = cargar(ruta)
+    if not p.actividades:
+        pytest.skip("sin actividades")
+    r = curva_carga(p, tmp_path / "carga.png")
+    antes, despues = dia_a_dia(r["carga"]), dia_a_dia(r["carga_nivelada"])
+    assert len(antes) == len(despues)
+    assert sum(antes) == sum(despues) == sum(a.recurso * a.duracion for a in p.actividades)
+    assert max(despues) == r["pico_nivelado"] <= r["pico"]
