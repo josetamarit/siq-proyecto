@@ -65,3 +65,12 @@ def test_acelerar_sin_prisa_y_sin_solucion():
     assert (r["coste"], r["recortes"]) == (0, {})
     with pytest.raises(ValueError, match="el proyecto dura"):
         acelerar(p, 5)
+
+
+def test_acelerar_no_toca_las_fijas():
+    p = cargar(PROYECTOS / "ejemplo.yaml")
+    r = acelerar(p, 34, fijas=["A", "B"])
+    assert not {"A", "B"} & set(r["recortes"])
+    assert r["coste"] > acelerar(p, 34)["coste"]  # con menos donde elegir, sale más caro
+    with pytest.raises(ValueError, match="No existen"):
+        acelerar(p, 34, fijas=["Z"])

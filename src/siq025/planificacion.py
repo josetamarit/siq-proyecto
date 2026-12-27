@@ -53,13 +53,19 @@ def _recortar(p: Proyecto, dias: dict[str, int]) -> Proyecto:
     return q
 
 
-def acelerar(p: Proyecto, plazo: int) -> dict:
-    """Días que hay que recortar en cada actividad para acabar en `plazo` con el menor coste."""
+def acelerar(p: Proyecto, plazo: int, fijas: list[str] | None = None) -> dict:
+    """Días que hay que recortar en cada actividad para acabar en `plazo` con el menor coste.
+
+    Las actividades de `fijas` (ya hechas o en marcha) se quedan como están.
+    """
     if not p.actividades:
         raise ValueError("El proyecto no tiene actividades")
+    fijas = fijas or []
+    if raras := set(fijas) - {a.id for a in p.actividades}:
+        raise ValueError(f"No existen estas actividades: {', '.join(sorted(raras))}")
     u = p.unidad_tiempo
     d = {a.id: a.duracion for a in p.actividades}
-    maximo = {a.id: a.reduccion_max for a in p.actividades}
+    maximo = {a.id: 0 if a.id in fijas else a.reduccion_max for a in p.actividades}
     # coste_reduccion es lo que cuesta recortar todos los días posibles: aquí hace falta el de uno
     k = {a.id: a.coste_reduccion / a.reduccion_max if a.reduccion_max else 0 for a in p.actividades}
     tope = camino_critico(_recortar(p, maximo))["duracion"]

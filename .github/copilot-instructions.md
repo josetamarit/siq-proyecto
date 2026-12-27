@@ -19,5 +19,6 @@ Servidor MCP de planificación industrial, en Python con uv.
 
 - Costes, envíos y plazos: pídelos a las herramientas de `siq025`, no los calcules.
 - `acelerar` solo propone. No cambies duraciones ni costes del proyecto hasta que el usuario lo pida.
+- Si el proyecto ya ha empezado, pregunta qué actividades están hechas o en marcha y pásalas en `fijas` al llamar a `acelerar`.
 - Los dibujos se guardan en `salidas/`: di siempre el nombre del fichero.
 - Usamos PuLP 4: `solve` devuelve el resultado; no existen `LpStatus` ni `m.status`.
