@@ -34,7 +34,8 @@ def test_herramientas_registradas():
                           "validar_proyecto", "modificar_actividad",
                           "transporte", "camino_critico",
                           "cerrar_plantas", "localizar_planta",
-                          "acelerar", "cronograma"}
+                          "acelerar", "cronograma",
+                          "simular_plazo", "curva_carga"}
     assert tools["cargar_proyecto"].input_schema["required"] == ["nombre"]
 
 
@@ -80,7 +81,8 @@ def test_sin_proyecto_cargado():
                          ("modificar_actividad", {"id": "A", "duracion": 1}),
                          ("transporte", {}), ("camino_critico", {}),
                          ("cerrar_plantas", {"n_plantas": 2}), ("localizar_planta", {}),
-                         ("acelerar", {"plazo": 30}), ("cronograma", {})]:
+                         ("acelerar", {"plazo": 30}), ("cronograma", {}),
+                         ("simular_plazo", {"plazo": 30}), ("curva_carga", {})]:
         assert "No hay proyecto cargado" in llamar(nombre, args)["error"]
 
 
@@ -144,3 +146,20 @@ def test_cronograma(base):
     fichero = base / "salidas" / "ejemplo-gantt.png"
     assert r["fichero"] == str(fichero)
     assert fichero.read_bytes().startswith(b"\x89PNG")
+
+
+def test_simular_plazo():
+    llamar("cargar_proyecto", {"nombre": "ejemplo"})
+    r = llamar("simular_plazo", {"plazo": 42})
+    assert r["pert"]["probabilidad"] == pytest.approx(0.86, abs=0.01)
+    assert r == llamar("simular_plazo", {"plazo": 42})  # con la misma semilla, lo mismo
+    assert "simulaciones" in llamar("simular_plazo", {"plazo": 42, "n": 1})["error"]
+
+
+def test_curva_carga(base):
+    llamar("cargar_proyecto", {"nombre": "ejemplo"})
+    r = llamar("curva_carga")
+    assert (r["pico"], r["pico_nivelado"]) == (11, 9)
+    assert (base / "salidas" / "ejemplo-carga.png").exists()
+    llamar("cargar_proyecto", {"nombre": "nuevo"})  # vacío: nadie trabaja
+    assert "recurso" in llamar("curva_carga")["error"]

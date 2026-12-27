@@ -8,6 +8,7 @@ dependencies = [
     "highspy>=1.16.1",
     "matplotlib>=3.11.2",
     "mcp>=2.4.1",
+    "numpy>=2.5.5",
     "pulp>=4.4.0",
     "pydantic>=2.14.4",
     "pyyaml>=6.0.5",
